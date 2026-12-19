@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Education</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --teal: #86d8dc;
+      --teal-dark: #6cc9ce;
+      --sky: #bfe6f7;
+      --green: #6fcf4f;
+      --yellow: #ffc83d;
+      --text: #555;
+    }
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      min-height: 100vh;
+      background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+      position: relative; overflow-x: hidden;
+    }
+    /* soft background blobs */
+    body::before, body::after {
+      content: ""; position: fixed; border-radius: 50%; z-index: 0;
+      background: rgba(255,255,255,.18);
+    }
+    body::before { width: 520px; height: 520px; top: -200px; left: -150px; }
+    body::after  { width: 600px; height: 600px; bottom: -280px; right: -160px; }
+
+    /* ---------- Main card ---------- */
+    .card-page {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 980px;
+      background: #fff; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,.18);
+      animation: rise .8s ease-out;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: none; } }
+
+    /* big sky blob on the right */
+    .card-page::before {
+      content: ""; position: absolute; z-index: 0;
+      width: 560px; height: 560px; border-radius: 50%;
+      background: var(--sky);
+      top: -60px; right: -150px;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar { position: relative; z-index: 2; padding: 1.6rem 2.2rem 0; }
+    .navbar-brand { font-size: .85rem; font-weight: 500; color: var(--text); }
+    .navbar-toggler { border: 0; padding: 0; margin-right: .9rem; box-shadow: none !important; }
+    .navbar-toggler-icon {
+      width: 1.1rem; height: 1.1rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='%23555' stroke-width='1.6' d='M1 4h18M1 10h18M1 16h18'/%3E%3C/svg%3E");
+    }
+    .nav-link {
+      font-size: .62rem; letter-spacing: .12em; color: #888 !important;
+      padding: .3rem .7rem !important; position: relative;
+    }
+    .nav-link.active { color: #444 !important; }
+    .nav-link.active::after, .nav-link:hover::after {
+      content: ""; position: absolute; left: .7rem; right: .7rem; bottom: -2px;
+      height: 2px; background: var(--teal-dark); border-radius: 2px;
+    }
+    .btn-signup {
+      background: var(--green); color: #fff; border: 0; border-radius: 50px;
+      font-size: .65rem; font-weight: 600; padding: .35rem 1.1rem;
+      box-shadow: 0 4px 10px rgba(111,207,79,.4); transition: transform .25s;
+    }
+    .btn-signup:hover { color: #fff; transform: translateY(-2px) scale(1.05); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; z-index: 1; padding: 2.5rem 2.2rem 3rem; }
+    .eyebrow { font-size: .85rem; color: #777; margin-bottom: .8rem; font-weight: 300; }
+    .hero h1 { font-size: 2.1rem; font-weight: 300; color: #444; line-height: 1.25; }
+    .hero h1 strong { font-weight: 600; display: block; }
+
+    .search-box {
+      display: flex; align-items: center; background: #fff;
+      border-radius: 50px; padding: .35rem .4rem .35rem 1.1rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,.12); max-width: 360px; margin-top: 1.8rem;
+    }
+    .search-box input {
+      border: 0; outline: 0; flex: 1; font-size: .75rem; color: #555; background: transparent;
+    }
+    .search-box input::placeholder { color: #aaa; }
+    .search-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 0;
+      background: var(--yellow); color: #fff; font-size: .7rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .25s;
+    }
+    .search-btn:hover { transform: scale(1.15); }
+
+    /* carousel-style dots */
+    .dots { display: flex; gap: 8px; margin-top: 3.2rem; }
+    .dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid #bbb; cursor: pointer; transition: all .25s;
+    }
+    .dots span.active { border-color: var(--yellow); background: var(--yellow); box-shadow: 0 0 0 2px #fff inset; }
+
+    /* ---------- Illustration ---------- */
+    .illustration { width: 100%; max-width: 430px; display: block; margin-left: auto; }
+    .float   { animation: float 5s ease-in-out infinite; }
+    .float-2 { animation: float 6s ease-in-out infinite reverse; }
+    @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-8px);} }
+    .drift { animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translateX(0);} to { transform: translateX(14px);} }
+    .glow { animation: glow 2.4s ease-in-out infinite; transform-origin: 262px 118px; }
+    @keyframes glow { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+
+    @media (max-width: 767.98px) {
+      .hero h1 { font-size: 1.7rem; }
+      .illustration { margin: 1.5rem auto 0; }
+      .card-page::before { width: 380px; height: 380px; top: auto; bottom: -120px; right: -100px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card-page">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md">
+      <div class="container-fluid p-0">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand me-auto" href="#">Your Brand</a>
+
+        <div class="collapse navbar-collapse justify-content-end" id="nav">
+          <ul class="navbar-nav align-items-md-center">
+            <li class="nav-item"><a class="nav-link active" href="#">HOME</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">COURSES</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">CONTACT</a></li>
+            <li class="nav-item ms-md-3 mt-2 mt-md-0"><a class="btn btn-signup" href="#">Sign up</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="eyebrow">Online education</p>
+          <h1>Start learning <strong>at home</strong></h1>
+
+          <form class="search-box" onsubmit="event.preventDefault(); alert('Searching: ' + this.q.value);">
+            <input type="text" name="q" placeholder="What are you looking for?" />
+            <button class="search-btn" type="submit" aria-label="Search">&#9654;</button>
+          </form>
+
+          <div class="dots" id="dots">
+            <span class="active"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- SVG illustration -->
+        <div class="col-md-6">
+          <svg class="illustration" viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laptop on books with a plant and mug">
+            <!-- clouds -->
+            <g class="drift" fill="none" stroke="#6b7a86" stroke-width="1.5" stroke-linecap="round">
+              <path d="M20 120a18 18 0 0 1 8-30 24 24 0 0 1 44 4 16 16 0 0 1 4 26z" fill="#fff"/>
+              <path d="M60 128h30M100 128h14"/>
+              <path d="M360 60h40M410 60h14"/>
+              <path d="M345 90a14 14 0 0 1 20-8 18 18 0 0 1 32 6 12 12 0 0 1-2 22h-48a10 10 0 0 1-2-20z" fill="#fff"/>
+            </g>
+
+            <!-- ground shadows -->
+            <ellipse cx="200" cy="330" rx="170" ry="14" fill="#e6eef2"/>
+
+            <!-- standing green book -->
+            <g class="float-2">
+              <rect x="30" y="150" width="62" height="180" rx="4" fill="#6fcf4f" stroke="#4aa832" stroke-width="2"/>
+              <rect x="30" y="170" width="62" height="12" fill="#fff"/>
+              <rect x="30" y="190" width="62" height="12" fill="#fff"/>
+              <path d="M30 150l62-12v14z" fill="#8ee06e"/>
+            </g>
+
+            <!-- bottom book (blue) -->
+            <g>
+              <path d="M110 255h205a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H110a22 22 0 0 1 0-46z" fill="#fff" stroke="#7b8cff" stroke-width="3"/>
+              <path d="M110 255a22 22 0 0 0 0 46" fill="none" stroke="#7b8cff" stroke-width="3"/>
+              <path d="M125 272h185M125 284h185" stroke="#9aa5c9" stroke-width="2"/>
+              <rect x="108" y="296" width="215" height="8" rx="3" fill="#8fa0ff"/>
+              <path d="M280 255v34l8-7 8 7v-34z" fill="#4caf50"/>
+            </g>
+
+            <!-- top book (yellow) -->
+            <g>
+              <path d="M100 208h210a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H100a20 20 0 0 1 0-46z" fill="#fff" stroke="#ffc83d" stroke-width="3"/>
+              <path d="M100 208a20 20 0 0 0 0 46" fill="none" stroke="#ffc83d" stroke-width="3"/>
+              <path d="M115 225h195M115 237h195" stroke="#9aa5c9" stroke-width="2"/>
+              <rect x="98" y="248" width="220" height="8" rx="3" fill="#ffd96a"/>
+              <path d="M270 208v34l8-7 8 7v-34z" fill="#f06ec6"/>
+            </g>
+
+            <!-- laptop -->
+            <g class="float">
+              <rect x="112" y="40" width="190" height="130" rx="10" fill="#fff" stroke="#6b7a86" stroke-width="3"/>
+              <rect x="124" y="64" width="166" height="92" rx="3" fill="#eaf6fc"/>
+              <circle cx="262" cy="50" r="2.5" fill="#6fcf4f"/><circle cx="272" cy="50" r="2.5" fill="#ffc83d"/><circle cx="282" cy="50" r="2.5" fill="#6cc9ce"/>
+              <path d="M96 176h222v14a6 6 0 0 1-6 6H102a6 6 0 0 1-6-6z" fill="#fff" stroke="#6b7a86" stroke-width="3"/>
+              <rect x="186" y="180" width="42" height="6" rx="3" fill="#d6dde2"/>
+              <!-- bulb -->
+              <g class="glow">
+                <circle cx="207" cy="105" r="20" fill="#ffe27a" stroke="#f2b705" stroke-width="2.5"/>
+                <rect x="199" y="124" width="16" height="12" rx="2" fill="#fff" stroke="#6b7a86" stroke-width="2"/>
+                <path d="M200 140h14" stroke="#6b7a86" stroke-width="2"/>
+                <g stroke="#6b7a86" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M170 92l10 4M168 106h10M172 120l10-4M244 92l-10 4M246 106h-10M242 120l-10-4"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- pink mug -->
+            <g class="float-2">
+              <rect x="70" y="268" width="62" height="64" rx="3" fill="#f06ec6" stroke="#b83d93" stroke-width="2"/>
+              <path d="M132 282a16 16 0 0 1 0 32" fill="none" stroke="#b83d93" stroke-width="5"/>
+              <ellipse cx="101" cy="268" rx="31" ry="6" fill="#f9a8de"/>
+            </g>
+
+            <!-- plant -->
+            <g>
+              <ellipse cx="368" cy="334" rx="44" ry="8" fill="#e6eef2"/>
+              <path d="M368 290c0-30-6-50-24-66 20 4 32 24 32 52M368 290c4-26 14-44 36-56-6 24-14 42-30 58M368 290c-2-20 0-38 2-56 10 12 12 34 2 56" fill="#cdeec0" stroke="#4aa832" stroke-width="2"/>
+              <path d="M352 290h58l-8 44h-42z" fill="#ffc83d" stroke="#e0a400" stroke-width="2"/>
+              <rect x="348" y="284" width="66" height="10" rx="3" fill="#ffd96a" stroke="#e0a400" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Slider-style dots: click or auto-advance
+    const dots = document.querySelectorAll("#dots span");
+    let current = 0;
+    function setActive(i) {
+      dots.forEach(d => d.classList.remove("active"));
+      dots[i].classList.add("active");
+      current = i;
+    }
+    dots.forEach((d, i) => d.addEventListener("click", () => setActive(i)));
+    setInterval(() => setActive((current + 1) % dots.length), 3500);
+  </script>
+</body>
+</html>
